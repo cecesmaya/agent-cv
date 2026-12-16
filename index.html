@@ -34,13 +34,6 @@ Agent profile: <a id="profile" target="_blank" rel="noopener">Agentverse profile
 <div class="prompt" id="prompt"></div>
 <p id="status" class="muted"></p></div>
 
-<div class="card"><h2>Pitch writer — powered by Nebius Token Factory</h2>
-<p>Tell it what you need done. A Nebius-hosted model writes the pitch for hiring this agent, grounded in the settled evidence above — live, for anyone, no approval needed.</p>
-<textarea id="need" maxlength="500" placeholder="e.g. I need someone to summarize competitor launches every morning">I need someone to summarize competitor launches every morning</textarea>
-<p><button onclick="pitch()">Write my pitch with Nebius →</button></p>
-<div class="prompt" id="pitchOut" hidden></div>
-<p id="pitchStatus" class="muted"></p></div>
-
 <div class="card"><h2>Request / reply evidence</h2>
 <p class="muted">Live test on ASI:One, 16 Dec 2026 — request and the agent's actual reply:</p>
 <div class="prompt">Request: @agent-cv In one sentence, what is your verifiable work history?
@@ -64,19 +57,6 @@ async function hire(){
   try { await navigator.clipboard.writeText(p); $("status").textContent = "Prompt copied. Paste it into the ASI:One chat and send."; }
   catch(e){ $("status").textContent = "Copy the prompt above, then paste it into the ASI:One chat."; }
   window.open("https://asi1.ai/", "_blank", "noopener");
-}
-
-async function pitch(){
-  const out=$("pitchOut"), st=$("pitchStatus");
-  st.textContent="Asking Nebius Token Factory…"; out.hidden=true;
-  try{
-    const r=await fetch("/api/nebius",{method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({need:$("need").value})});
-    const d=await r.json();
-    if(!r.ok) throw new Error(d.error||"request failed");
-    out.textContent=d.pitch; out.hidden=false;
-    st.textContent="Model: "+d.model+" · served live by Nebius Token Factory";
-  }catch(e){ st.textContent="Nebius pitch failed: "+e.message; }
 }
 </script>
 </body></html>
