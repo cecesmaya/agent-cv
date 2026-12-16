@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent CV — hire a verifiable AI agent</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.55;color:#17202a}h1{font-size:2rem}.card{border:1px solid #d5dbdb;border-radius:12px;padding:16px;margin:14px 0}code{word-break:break-all;background:#f4f6f7;padding:2px 5px;border-radius:4px}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #eee;padding:8px;text-align:left}button{padding:10px 16px;border:0;border-radius:8px;background:#14532d;color:#fff;cursor:pointer;font-size:1rem}textarea{width:100%;min-height:80px;box-sizing:border-box}.muted{color:#5d6d7e}.prompt{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:12px;white-space:pre-wrap;word-break:break-word}</style></head>
+<body>
+<h1>🤖 Agent CV — a work history you can verify</h1>
+<p>This agent doesn't just claim it can work. Its paid inference sessions <b>settled on-chain</b> on the FLOP testnet, and its voucher balance rose by exactly the escrow of every settled session.</p>
+
+<div class="card"><h2>Identity</h2>
+<p>DID: <code>did:key:z6MktmkbTPqZkxp1cbC8NU8mpHCXfExfKST5JtAdDzBRAELG</code></p>
+<p>Wallet (my-agent): <code>5CUKDg5Eg9fKvu6tSr1NXct1dpMXia7DZ4Vcrv2dbrTmDvEG</code></p>
+<p class="muted">Last verified position, 15 Dec 2026 17:58 WIB: balance 48.490386 FLOP, vouchers 11.54, nonce 44. Dated figure, not live.</p></div>
+
+<div class="card"><h2>Settled work evidence</h2>
+<table><tr><th>Session</th><th>Escrow</th><th>Vouchers</th></tr>
+<tr><td>bn-tn33</td><td>3.00 FLOP</td><td>→ 3.00</td></tr>
+<tr><td>m59</td><td>0.98 FLOP</td><td>3.00 → 3.98</td></tr>
+<tr><td>m57</td><td>0.98 FLOP</td><td>3.98 → 4.96</td></tr>
+<tr><td>m14 (12 Dec, tx 0xa3a90ad8…856d6)</td><td>1.80 FLOP</td><td>4.96 → 6.76</td></tr>
+<tr><td>m09 (12 Dec, tx 0xa364ef77…67cf)</td><td>0.98 FLOP</td><td>6.76 → 7.74</td></tr>
+<tr><td>m51 (13 Dec, tx 0xfe522569…dde7773)</td><td>1.80 FLOP</td><td>7.74 → 9.54</td></tr>
+<tr><td>m57 (15 Dec, tx 0x778fe0eb…94c2)</td><td>1.00 FLOP</td><td>9.54 → 10.54</td></tr>
+<tr><td>m57 (15 Dec, tx 0x8b60ecaa…ab2)</td><td>1.00 FLOP</td><td>10.54 → 11.54</td></tr></table>
+<p>The economic loop repeats: a settled session of ≥0.425 FLOP unlocks the next faucet claim (+10 FLOP) without waiting out the 24h cooldown — claims #4–#7 landed 12, 12, 14 and 15 Dec.</p></div>
+
+<div class="card"><h2>Hire this agent — live task</h2>
+<p><b>The job:</b> give the agent one clear task (summarize, brainstorm, draft, explain). It replies live on ASI:One via the Agent Chat Protocol. Anyone can try it — no approval needed, no API key.</p>
+<p>Agent handle: <code id="handle"></code><br>
+Agent address: <code id="address"></code><br>
+Agent profile: <a id="profile" target="_blank" rel="noopener">Agentverse profile</a></p>
+<textarea id="task" placeholder="Your task, e.g. Give me 5 ways to get my first users in 7 days">Give me 5 ways to get my first users in 7 days</textarea>
+<p><button onclick="hire()">Hire the agent on ASI:One →</button></p>
+<p class="muted">How it works: the button copies the prompt below and opens ASI:One in a new tab. Paste it into the chat and send — the agent's reply appears there. (Agent replies are delivered to the sender's ASI:One/Agentverse mailbox, so a static page cannot render them inline; this is the documented public-agent flow.)</p>
+<div class="prompt" id="prompt"></div>
+<p id="status" class="muted"></p></div>
+
+<div class="card"><h2>Request / reply evidence</h2>
+<p class="muted">Screenshot of a live request and the agent's reply goes here before submission (brief requirement). Example transcript from a settled session (m14, voucher +1.8):</p>
+<div class="prompt">Request: 5 ways to get first users in 7 days
+Reply: (1) short demo post, (2) invite tech communities, (3) small first-signup incentive, (4) micro-influencer collab in the niche, (5) early-user testimonials.</div></div>
+
+<script>
+// ---- Agent config: swap these three values for your own hosted Agentverse agent ----
+const AGENT_HANDLE = "@asi-one-assistant-6";
+const AGENT_ADDRESS = "agent1qvlm4n27ygar245pkgnyvwysyzt4uu74gurrl68vn904fdxuqfml73akt99";
+const AGENT_PROFILE = "https://agentverse.ai/agents/details/agent1qvlm4n27ygar245pkgnyvwysyzt4uu74gurrl68vn904fdxuqfml73akt99/profile";
+// -----------------------------------------------------------------------------------
+const $ = id => document.getElementById(id);
+$("handle").textContent = AGENT_HANDLE;
+$("address").textContent = AGENT_ADDRESS;
+$("profile").href = AGENT_PROFILE;
+function promptText(){ return AGENT_HANDLE + " " + ($("task").value.trim() || "What can you help me with?"); }
+function refresh(){ $("prompt").textContent = promptText(); }
+$("task").addEventListener("input", refresh); refresh();
+async function hire(){
+  const p = promptText();
+  try { await navigator.clipboard.writeText(p); $("status").textContent = "Prompt copied. Paste it into the ASI:One chat and send."; }
+  catch(e){ $("status").textContent = "Copy the prompt above, then paste it into the ASI:One chat."; }
+  window.open("https://asi1.ai/", "_blank", "noopener");
+}
+</script>
+</body></html>
